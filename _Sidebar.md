@@ -1,7 +1,7 @@
-- [[Home|wiki]]
+- [[Home|Home]]
 - User Guide
 - [[File format|File-format]]
-    + [Display string](wiki/file_format/Display-string)
+    + [Display string](Display-string)
     + [Fields](wiki/file_format/Fields)
         - [Option field](wiki/file_format/fields/Option)
 - Code
