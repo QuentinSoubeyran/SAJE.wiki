@@ -42,6 +42,6 @@ and the field specification
 }
 ```
 
-Then the user can choose between "foo" and "bar" in the GUI and get all data object where the value under "dtype" is exactly the selected value. If `"multi_option": true` is added in the field specification, then the user can ask for all object whose dtype is "foo" or "bar".
+Then the user can choose between "foo" and "bar" in the GUI and get all data object where the value under "dtype" is exactly the selected value. If `"multi_option": true` is added in the field specification, then the user can ask for all object whose dtype is "foo" and/or "bar".
 
 Since "baz" is not part of value, the user cannot get objects whose "dtype" is "baz", but this does *not* prevents those objects from existing.
