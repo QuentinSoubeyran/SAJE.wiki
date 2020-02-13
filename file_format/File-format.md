@@ -18,14 +18,14 @@ A file must be a valid JSON file. Then, the structure expected by SAJE is as fol
 ## Display string
 This attribute defines how SAJE will render searched element on-screen. If omitted, SAJE will juste use the python built-in [`json.dumps()`](https://docs.python.org/3.5/library/json.html#basic-usage) to render the json objects in `data` as simple strings.
 
-More information is available at []().
+More information is available at [Display string](Display-string).
 
 ## Fields
 This attributes provides two things:
 - how to search on the data
 - The layout of the search GUI
 
-More information is available at []().
+More information is available at [Fields](Fields).
 
 ## Data
 This is the actual data. The attribute should be an Array or an Object which values are JSON Object. Using an object instead of an Array allows to name each element of the data by an actual name instead of a number, which might help in debugging (SAJE will tell you which object is a problem, if any).
