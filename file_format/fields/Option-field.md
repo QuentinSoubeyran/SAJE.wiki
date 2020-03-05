@@ -15,10 +15,10 @@ This fields checks if the value found in the data object using the field's key i
 
 If the value of the JSON object is an Array or an Object, the comparison is more complicated. First, the option field will get the values contained in the json: if the value is an Array, those are the values inside the Array. If the json value is an Object, the key are ignored and only the value are used (see example).
 Then:
-    + if `multi_selection` is false, the field tests if the valid values (supplied by the user) is contained in the json values
-    + if  `multi_selectione` is true, it computes the values that are both given by the user *and* present in the json. Then, the result of the comparison depends on the operator parameter:
-        + if it is `"or"`, then if any values is both present and accepted by the user the object is accepted
-        + if it is `"and"`, all values requested by the user must be present in the json
++ if `multi_selection` is false, the field tests if the valid values (supplied by the user) is contained in the json values
++ if  `multi_selection` is true, it computes the values that are both given by the user *and* present in the json. Then, the result of the comparison depends on the operator parameter:
+    + if it is `"or"`, then if any values is both present and accepted by the user the object is accepted
+    + if it is `"and"`, all values requested by the user must be present in the json
 
 This is best understood in this table:
 

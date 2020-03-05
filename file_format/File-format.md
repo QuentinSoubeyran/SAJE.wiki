@@ -7,13 +7,20 @@ Each json file will specify a dataset and will be loaded into its own tab. You c
 
 A file must be a valid JSON file. Then, the structure expected by SAJE is as follows. Remember JSON objects are not ordered
 - root JSON object
-    + `display_string` (optional, String or Array): how to display element of the data
+    + `version` (mandatory !): the version of SAJE this file is for
+    + `name` (optional): the name of the GUI tab for tha file
+    + `display_string` (optional, display_string object): how to display element of the data
     + `fields` (nested Array of Object): search fields on the data
     + `data` (Array or Object of arbitrary objects): the data
 
 > **NOTE**
 >
 > Do not include the "." character or numbers in keys in JSON aimed at SAJE. This will mess with nested keys syntax.
+
+## Version
+This must be a string of the for `"0.1.1"`. This is the version of the SAJE format the file was created for. Since major version upgrades in SAJE are likely to break format compatibility, this is used to give a better error when opening a file that is not compatible with the current version.
+
+You can find the version of SAJE in the windows title.
 
 ## Display string
 This attribute defines how SAJE will render searched element on-screen. If omitted, SAJE will juste use the python built-in [`json.dumps()`](https://docs.python.org/3.5/library/json.html#basic-usage) to render the json objects in `data` as simple strings.
