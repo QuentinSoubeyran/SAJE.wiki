@@ -14,9 +14,9 @@ The display string supports simple HTML formatting. The exact HTML tags supporte
 To format text, we advise using the simple tags (such as `<h1>`, `<b>`, `<i>`) and to use `<mark>` for more advanced styling.
 
 # Strings
-When the display_string is a string, it is formatted using the json object being displayed, using python's built-in [`str.format()`](https://docs.python.org/3.7/library/stdtypes.html#str.format) method. This means the complete format minilanguage is supported.
+When the display_string is a string, it is formatted using python's built-in [`str.format()`](https://docs.python.org/3.7/library/stdtypes.html#str.format) method, where the key-value are provided by the json object being displayed. This means the complete format minilanguage is supported.
 
-If your data objects have nested keys, because some values are Arrays or Objects, use the dot (".") character to designate a nested key.
+If your data objects have nested keys, because some values are Arrays or Objects, use the dot (".") character to designate a nested key. Array uses integer as keys, starting a `0`.
 
 ## Example
 For instance, having the following data object:
@@ -31,8 +31,16 @@ For instance, having the following data object:
     ]
 }
 ```
+The display string
+```
+"{sub_object.sub_key} and {sub_array.1}"
+```
+will access the values inside the object, and display:
+```
+"value and value_2"
+```
 
-with a display string of `"{sub_object.sub_key} and {sub_array.1}"` would result in the display `"value and value_2"`. Note Arrays starts at 0. Any level of nested keys works.
+> Any level of nested keys works.
 
 # Arrays
 If the display_string is an array of display_strings, their final results are concatenated. There are no implicit separators between the display_strings, so you must includes newline yourself if you use an array for each line, to make things easier.
@@ -60,27 +68,41 @@ The display_string
     ]
 }
 ```
-will yield `"valuevalue_1"`, because there are no separation between lines. If you want to obtain
+will yield `"valuevalue_1"` (because there are no separation between lines). If you want to obtain
 ```
 value
 value_1
 ```
-the first line of the display string must specify the line break like so: `"{sub_object.sub_key}\n"`
+the display string must specify the line break at the end of the first line, like so:
+```json
+{
+    "display_string": [
+        "{sub_object.sub_key}\n",
+        "{sub_array.0}"
+    ]
+}
+```
 
 ## Object
 
-Certain json-object are valid display_strings, and specify a specific behavior. Those object are detected using a set of keys that must be define in the object.
+Certain json-object are valid display_strings, and have a more advanced behavior than simple formatting or concatenation. They allow a more programmatic or dynamic displaying of objects.
+
+Granted, you *could* have a field for displaying the data object in eeach of them, and use formatting in the display_string to access it. But this waste space and can lead to huge files that are hard to maintain.
+
+When the display_string is a json object, SAJE looks at the keys defined in the objet to infer what it should do. In the documentation of each object display_string below, you will find which keys are used to infer that the object is of the documented type.
 
 ### Table display_string
-This object allows to change the returned string based on the value of a key in the data. It is basically an "if" operator.
+This object allows to change the returned string based on the value of a key in the data. Thinks of it as an "if" operator, or a "switch" block.
 
 It uses the following keys:
 + `"key"`: the key of the json value to switch on, in the displayed json object
 + `"table"`: a json-object, that maps the values found under `"key"` to the display_string to use for that key.
 
 The object under `"table"` *must* map the empy string `""` to a display_string. It is used as the default.
-When asked to display an object, the table display_string retrieves the value found in the displayed object under the key `key`. Then, it searches its own `table` to find the display_string attached to that value, and delegate the rendering to that display_string.
-If `key` is not found in the displayed json, or the value found is not mapped to anything in `table`, the rendering is delegated to the display_string mapped to `""` in `table`
+
+When asked to display a data object, the table display_string retrieves the value under the key `key` in the data object. Then, it searches its own `table` to find the display_string matching that value, and delegate the rendering of the data object to that display_string.
+
+If `key` is not found in the displayed data object, or the value found is not mapped to anything in `table`, the rendering is delegated to the display_string mapped to `""` in `table`
 
 #### Example
 Let us use the data:
@@ -112,14 +134,14 @@ And use the following display_string:
 Then the first object will be displayed in bold font, while the second will be in normal font. Notice that the "false" value is not mapped to anything in "table", so the default "" is used.
 
 ### Forall display_string
-The forall iterates on json object or arrays, and concatenates the rendering of sub_objects. If it is set to iterate on a json-object, it only passes to its sub-display_string the value, and not the key.
+The forall iterates on json object or arrays found in the data object, and concatenates the rendering of sub_objects. If it iterates on a json-object, it only passes to its sub-display_string the value, and not the key - so the key is lost for rendering purposes.
 
 It uses the following keywords:
 + `"forall"`: the key to iterate on in the displayed json object
-+ `"separator"` (optional): the string to use as separator between the sub-json rendering
 + `"display_string"`: how to render each sub-json
++ `"separator"` (optional): the string to use as separator between the sub-json rendering
 
-If the sub-elements are arrays, you can access their values using the `"{0}"`, with the index in curly-brackets.
+If the sub-elements are arrays, you can access their values using the `"{0}"` in `display_string`, with the index in curly-brackets.
 If the sub-elements are plain json values (string or boolean), the key is "value".
 
 #### Example
@@ -143,4 +165,23 @@ And the display_string
 }
 ```
 
-The results will be "big blue banana" and "small panda". Notice that since the arrays contain plain value, the key used is "value".
+The results will be "big blue banana" and "small panda". Notice that since the arrays contain plain value, the key used is "value". If you have nested arrays, use the index:
+
+```json
+"data": [
+    {
+        "keywords": [["fruit", "people"], ["banana", "john"]]
+    }
+]
+```
+is displayed by
+```json
+"display_string": {
+    "forall": "keywords",
+    "separator": " has the value ",
+    "display_string": "{0}"
+}
+```
+as `fruit has the value banana`. If you used `"{1}"` as the display_string instead, the second value of the array would be used each time, and you would get `people has the value john`.
+
+If you sub-elements are json object, then you can use standard display_string to display them: go back at the start of this documentation, and everything will work on the sub-object.

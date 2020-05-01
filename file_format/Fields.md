@@ -80,3 +80,10 @@ This is the key in the *data object* that the field will use to get a value to c
 This define if the field should be forced to be given a value to compare on. Otherwise, the use is free to not supply a value to that field in the GUI and the field is not used for the research.
 
 This attribute is optional and defaults to true, meaning the field may not be used by the end user.
+
+## Type-specific additional values
+Each specific field will accept more values to configure it. For most values, you can give an array with several values. If you do, the GUI will show a dropdown and the user can choose which behavior to apply.
+
+For instance, the Text field has a `"case"` value that specifies if it should be case-sensitive or not. You can set it as `false`, to force it to be case-insensitive, you can set it to `true`, to always match case, or you can set it to `[false, true]` to let the user switch, with the first value (`false`) being the default.
+
+When a value can be replaced by a list of value, it will be specified as "listable" in the field documentation. See the sidebar for the possible fields.

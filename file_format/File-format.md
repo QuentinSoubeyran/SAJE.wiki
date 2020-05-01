@@ -35,7 +35,7 @@ This attributes provides two things:
 More information is available at [Fields](Fields).
 
 ## Data
-This is the actual data. The attribute should be an Array or an Object which values are JSON Object. Using an object instead of an Array allows to name each element of the data by an actual name instead of a number, which might help in debugging (SAJE will tell you which object is a problem, if any).
+This is the actual data. The attribute should be an Array (or an Object) which values are JSON Object. Using an object instead of an Array allows to name each element of the data by an actual name instead of a number, which might help in debugging (SAJE will tell you which object cause problems, if any).
 
 Elements of `data` are called data objects.
 
