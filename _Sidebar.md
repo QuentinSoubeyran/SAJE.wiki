@@ -1,5 +1,5 @@
 - [Home](Home)
-- [User Guide](Userguide.md)
+- [User Guide](Userguide)
 - [File format](File-format)
     + [Display string](Display-string)
     + [Fields](Fields)
