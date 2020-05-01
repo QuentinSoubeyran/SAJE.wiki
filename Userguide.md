@@ -5,7 +5,7 @@ Once SAJE has been installed (see [the instructions](https://github.com/QuentinS
 
 You are greeted with a mostly-empy window, such as the one below:
 
-[[saje-startup.png]]
+[Saje Startup](saje-startup.png)
 
 > NOTE:
 > The exact look and feel of SAJE depends on your plateform. The elements are nonetheless the same, and at the same place
