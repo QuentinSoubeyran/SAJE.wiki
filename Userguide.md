@@ -24,7 +24,7 @@ For demonstration purposes, I will open the `examples/example.json` file provide
 ![example.json window](images/example_main.png)
 
 ## Files and Tabs
-The first thing to pay attention too are the tabs, just below the menu (see below). Each time you open a file, a new tab is created for that file. You can open a file multiple times, in which case the tabs are *independent*.
+The first thing to pay attention too are the tabs, just below the menu (see above). Each time you open a file, a new tab is created for that file. You can open a file multiple times, in which case the tabs are *independent*.
 
 However, to save memory on huge file, the database is shared if you open the same file multiple times. If you change the file after opening it, you will have to restart SAJE for the changes to take effect.
 
