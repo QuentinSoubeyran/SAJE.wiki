@@ -96,16 +96,17 @@ This object allows rendering only if a key is found in the json object.
 
 It uses the following keys:
 + `"if_key"`: key that must be present in the json object to display something
-+ `"display_string"`: display string to use to render the value of `key` found in the JSON
++ `"display_string"`: display string to use to render the whole json object if it has the key `"if_key"`
 
 
 ## JsonType display string
 This object allows different rendering based on the json that is passed to it.
 
 If uses the following keys:
-+ `"if_json_value"`: the display string to use if the json object to display is a json value
-+ `"if_json_array"`: the display string to use if the json obkect to display is a json array
-+ `"if_json_object"`: the display string to use if the json obkect to display is a json object
++ `"if_json_type"`: key to analyze the type of
++ `"json_value"`: the display string to use if the json object to display is a json value
++ `"json_array"`: the display string to use if the json obkect to display is a json array
++ `"json_object"`: the display string to use if the json obkect to display is a json object
 
 
 
