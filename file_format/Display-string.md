@@ -83,7 +83,7 @@ the display string must specify the line break at the end of the first line, lik
 }
 ```
 
-## Object
+# Object
 
 Certain json-object are valid display_strings, and have a more advanced behavior than simple formatting or concatenation. They allow a more programmatic or dynamic displaying of objects.
 
@@ -91,7 +91,25 @@ Granted, you *could* have a field for displaying the data object in eeach of the
 
 When the display_string is a json object, SAJE looks at the keys defined in the objet to infer what it should do. In the documentation of each object display_string below, you will find which keys are used to infer that the object is of the documented type.
 
-### Table display_string
+## IfKey display string
+This object allows rendering only if a key is found in the json object.
+
+It uses the following keys:
++ `"if_key"`: key that must be present in the json object to display something
++ `"display_string"`: display string to use to render the value of `key` found in the JSON
+
+
+## JsonType display string
+This object allows different rendering based on the json that is passed to it.
+
+If uses the following keys:
++ `"if_json_value"`: the display string to use if the json object to display is a json value
++ `"if_json_array"`: the display string to use if the json obkect to display is a json array
++ `"if_json_object"`: the display string to use if the json obkect to display is a json object
+
+
+
+## Table display_string
 This object allows to change the returned string based on the value of a key in the data. Thinks of it as an "if" operator, or a "switch" block.
 
 It uses the following keys:
@@ -104,7 +122,7 @@ When asked to display a data object, the table display_string retrieves the valu
 
 If `key` is not found in the displayed data object, or the value found is not mapped to anything in `table`, the rendering is delegated to the display_string mapped to `""` in `table`
 
-#### Example
+### Example
 Let us use the data:
 ```json
 "data": [
@@ -133,7 +151,7 @@ And use the following display_string:
 
 Then the first object will be displayed in bold font, while the second will be in normal font. Notice that the "false" value is not mapped to anything in "table", so the default "" is used.
 
-### Forall display_string
+## Forall display_string
 The forall iterates on json object or arrays found in the data object, and concatenates the rendering of sub_objects. If it iterates on a json-object, it only passes to its sub-display_string the value, and not the key - so the key is lost for rendering purposes.
 
 It uses the following keywords:
@@ -144,7 +162,7 @@ It uses the following keywords:
 If the sub-elements are arrays, you can access their values using the `"{0}"` in `display_string`, with the index in curly-brackets.
 If the sub-elements are plain json values (string or boolean), the key is "value".
 
-#### Example
+### Example
 Given the data:
 ```json
 "data": [
