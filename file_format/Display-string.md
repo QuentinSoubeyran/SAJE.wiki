@@ -91,12 +91,13 @@ Granted, you *could* have a field for displaying the data object in eeach of the
 
 When the display_string is a json object, SAJE looks at the keys defined in the objet to infer what it should do. In the documentation of each object display_string below, you will find which keys are used to infer that the object is of the documented type.
 
-## IfKey display string
+## HasKey display string
 This object allows rendering only if a key is found in the json object.
 
 It uses the following keys:
-+ `"if_key"`: key that must be present in the json object to display something
-+ `"display_string"`: display string to use to render the whole json object if it has the key `"if_key"`
++ `"has_key"`: key that is tested on the json. Ony if the key is there (or not) is tested
++ `"yes"`: display string to use to render the whole json object if it has the key specified in `"has_key"`
++ `"no"` (Optional): the display string to use to render the whole json object if it doesn't have the key
 
 
 ## JsonType display string

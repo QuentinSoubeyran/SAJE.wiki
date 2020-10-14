@@ -62,6 +62,7 @@ Fields are specified by JSON object. They all share some common attributes, and 
 The common keys are:
 - JSON field object
     + `name` (string): the name of the field, used internally and displayed on-screen
+    + `modes` (string or list of string, Optional) the list of UI modes in which to show this search field
     + `type` (string): the type of the field
     + `key` (string): the key to find the data object's value this field will operate on
     + `optional` (optional boolean): whether this field should always be used for the search or can be ignored by the user
